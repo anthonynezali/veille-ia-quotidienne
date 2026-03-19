@@ -1,0 +1,29 @@
+name: 🤖 Veille IA Quotidienne
+
+on:
+  # Envoi automatique chaque matin à 7h UTC = 8h Paris (hiver) / 9h Paris (été)
+  schedule:
+    - cron: '0 7 * * *'
+
+  # Permet de déclencher manuellement depuis GitHub (bouton "Run workflow")
+  workflow_dispatch:
+
+jobs:
+  send-newsletter:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Récupération du code
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Installation Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 📧 Génération et envoi de la newsletter
+        run: node generate_and_send.js
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}

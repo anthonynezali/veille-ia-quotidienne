@@ -1,0 +1,11 @@
+# Fichiers sensibles — NE JAMAIS envoyer sur GitHub
+config.json
+*.env
+.env
+
+# Fichiers générés localement
+newsletter_today.html
+dashboard.html
+
+# macOS
+.DS_Store
